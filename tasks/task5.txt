@@ -1,0 +1,103 @@
+/*
+
+5. Полиморфизм с массивом объектов
+
+Задача: Создай массив указателей на Shape. Добавь в него разные фигуры (Rectangle, Circle) и вызови area() в цикле.
+ • Принцип ООП: Полиморфизм
+
+*/
+
+
+
+
+#include <iostream>
+using namespace std;
+
+class Shape {
+public:
+    virtual double area() = 0;
+};
+
+class Rectangle : public Shape {
+private:
+    double width;
+    double height;
+
+public:
+    Rectangle(double w, double h) : width(w), height(h) {}
+
+    double area() override {
+        return width * height;
+    }
+};
+
+class Circle : public Shape {
+private:
+    double radius;
+    double pi = 3.14;
+
+public:
+    Circle(double r) : radius(r) {}
+
+    double area() override {
+        return pi * radius * radius;
+    }
+};
+
+class Square : public Shape {
+private:
+    double side;
+
+public:
+    Square(double s) : side(s) {}
+
+    double area() override {
+        return side * side;
+    }
+};
+
+
+
+int main() {
+
+    setlocale(0, "");
+    system("chcp 1251");
+
+    double widthR, heightR, radiusC, sideS;
+    const int SIZE = 3;
+    Shape* shapes[SIZE];
+
+    for (int i = 0; i < SIZE; i++) {
+        if (i == 0) {
+            std::cout << "Enter width of rectangle: ";
+            std::cin >> widthR;
+            std::cout << "Enter height of rectangle: ";
+            std::cin >> heightR;
+
+            shapes[0] = new Rectangle(widthR, heightR);
+            cout << "Фигура " << i + 1 << " - Прямоугольник. Площадь прямоугольника = " << shapes[i]->area() << endl;
+        }
+        else if (i == 1) {
+            std::cout << "Enter radius of circle: ";
+            std::cin >> radiusC;
+
+            shapes[1] = new Circle(radiusC);
+            cout << "Фигура " << i + 1 << " - Круг. Площадь круга = " << shapes[i]->area() << endl;
+        }
+        else {
+            std::cout << "Enter side of square: ";
+            std::cin >> sideS;
+
+            shapes[2] = new Square(sideS);
+            cout << "Фигура " << i + 1 << " - Квадрат. Площадь квадрата = " << shapes[i]->area() << endl;
+        }
+        
+    }
+
+
+    for (int i = 0; i < SIZE; i++) {   // очищаем память
+        delete shapes[i];
+    }
+
+    return 0;
+}

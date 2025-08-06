@@ -1,0 +1,77 @@
+/*
+
+4. Абстракция
+
+Задача: Создай абстрактный класс Shape с чисто виртуальной функцией area(). Наследуй Rectangle, Circle и реализуй area().
+ • Принцип ООП: Абстракция
+
+*/
+
+
+
+#include <iostream>
+using namespace std;
+
+class Shape {
+public:
+    virtual double area() = 0;
+    virtual void showArea() = 0;
+};
+
+
+class Rectangle : public Shape { //прямоугольник
+private:
+    double width;
+    double height;
+
+public:
+    Rectangle(double w, double h) : width(w), height(h) {}
+
+    double area() override {
+        return width * height;
+    }
+
+    void showArea() override {
+        std::cout << "Area of rectangle = " << area() << endl;
+    }
+};
+
+
+class Circle : public Shape { //круг
+private:
+    double pi = 3.14;
+    double radius;
+
+public:
+    Circle(double r) : radius(r) {}
+
+    double area() override {
+        return pi * radius * radius;
+    }
+
+    void showArea() override {
+        std::cout << "Area of circle = " << area() << endl;
+    }
+};
+
+int main() {
+    setlocale(0, "");
+    system("chcp 1251");
+    
+    double widthR, heightR, radiusC;
+
+    std::cout << "Enter width of rectangle: ";
+    std::cin >> widthR;
+    std::cout << "Enter height of rectangle: ";
+    std::cin >> heightR;
+    std::cout << "Enter radius of circle: ";
+    std::cin >> radiusC;
+
+    Rectangle r1(widthR, heightR);
+    Circle c1(radiusC);
+    
+    r1.showArea();
+    c1.showArea();
+
+    return 0;
+}

@@ -1,0 +1,104 @@
+/*
+
+8. Композиция
+
+Задача: Создай класс Engine и класс Car. Внутри Car используй объект Engine как поле. Запусти Car, вызвав start() у двигателя.
+ • Принцип ООП: Композиция (множественное наследование с переопределением)
+
+*/
+
+
+#include <iostream>
+
+using namespace std;
+
+class Engine {
+private:
+    string model;
+    bool move;
+
+public:
+    Engine(string m) : model(m), move(false) {}
+
+    void start() {
+        if (!move) {
+            move = true;
+            std::cout << "Двигатель " << model << " запущен." << endl;
+        }
+        else {
+            std::cout << "Двигатель " << model << " уже запущен." << endl;
+        }
+    }
+
+    void stop() {
+        if (move) {
+            move = false;
+            std::cout << "Двигатель " << model << " остановлен." << endl;
+        }
+        else {
+            std::cout << "Двигатель " << model << " уже остановлен." << endl;
+        }
+    }
+
+    string getInfo() {
+        return move ? "запущен" : "остановлен";
+    }
+};
+
+
+class Car {
+private:
+    string brand;
+    Engine engine;  // композиция - класс Машина содержит класс Двигатель
+
+public:
+    Car(string b, string modelEngine) : brand(b), engine(modelEngine) {}
+
+    void startCar() {
+        std::cout << "Запуск машины бренда " << brand << ". " << endl;
+        engine.start();
+    }
+
+    void stopCar() {
+        std::cout << "Остановка машины бренда " << brand << ". " << endl;
+        engine.stop();
+    }
+
+    void checkInfo() {
+        std::cout << brand << ". Двигатель машины - " << engine.getInfo() << endl;
+    }
+};
+
+
+
+int main() {
+    setlocale(0, "");
+    system("chcp 1251");
+
+    Car car1("Шевроле Авео", "F16D4");
+
+    std::cout << "1.Первичная проверка информации о автомобиле.\n";
+    car1.checkInfo();
+    std::cout << endl;
+
+    std::cout << "2.Приведем в движение автомобиль.\n";
+    car1.startCar();
+    std::cout << endl;
+    
+    std::cout << "3.Вторичная проверка информации о автомобиле.\n";
+    car1.checkInfo();
+    std::cout << endl;
+
+    std::cout << "4.Повторная попытка привести в движение автомобиль.\n";
+    car1.startCar();
+    std::cout << endl;
+
+    std::cout << "5.Останавливаем автомобиль.\n";
+    car1.stopCar();
+    std::cout << endl;
+
+    std::cout << "6.Проверка информации о автомобиле еще раз.\n";
+    car1.checkInfo();
+
+    return 0;
+}

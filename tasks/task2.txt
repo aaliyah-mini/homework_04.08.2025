@@ -1,0 +1,91 @@
+/*
+
+2. Наследование
+
+Задача: Создай класс Person с полями name, age. Наследуй от него Student и добавь поле university.
+ • Принцип ООП: Наследование
+
+*/
+
+
+
+#include <iostream>
+
+using namespace std;
+
+class Person {
+private:
+    string name;
+    int age;
+
+public:
+    void setName(string n) {
+        name = n;
+    }
+    void setAge(int a) {
+        age = a;
+    }
+
+    string getName() {
+        return name;
+    }
+    int getAge() {
+        return age;
+    }
+
+};
+
+
+class Student: public Person {
+private:
+    string university;
+
+public:
+    void setUniversity(string u) {
+        university = u;
+    }
+
+    string getUniversity() {
+        return university;
+    }
+
+    void displayInfo() {
+        cout << "Name: " << getName() << endl;
+        cout << "Age: " << getAge() << endl;
+        cout << "University: " << university << endl;
+    }
+};
+
+
+int main()
+{
+    setlocale(0, "");
+    system("chcp 1251");
+
+    string n1, u1;
+    int a1;
+
+    Student s1;
+
+    std::cout << "Enter name: ";
+    std::cin >> n1;
+    std::cout << "Enter age: ";
+    std::cin >> a1;
+    std::cout << "Enter university: ";
+    std::cin >> u1;
+
+    std::cout << endl << endl << endl;
+
+    s1.setName(n1);
+    s1.setAge(a1);
+    s1.setUniversity(u1);
+    s1.getName();
+    s1.getAge();
+    s1.getUniversity();
+
+    std::cout << " \n\n\n";
+    std::cout << "\nStudent information:\n";
+    s1.displayInfo();
+
+    return 0;
+}

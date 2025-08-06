@@ -1,0 +1,55 @@
+/*
+
+7. Множественное наследование
+
+Задача: Создай классы Logger и Serializable. Создай класс User, наследующий от обоих, реализуй логирование и сериализацию.
+ • Принцип ООП: Множественное наследование
+
+*/
+
+
+#include <iostream>
+
+using namespace std;
+
+class Logger {
+public:
+    void log(const string& text) {
+        std::cout << "Login: " << text << endl;
+    }
+};
+
+class Serializable {
+public:
+    virtual string serialize() = 0;
+};
+
+
+class User : public Logger, public Serializable {
+private:
+    string name;
+    string age;
+
+public:
+    User(string n, string a) : name(n), age(a) {}
+
+    string serialize() override {
+        return "Имя пользователя: " + name + "; возраст: " + age + " лет.";
+    }
+
+};
+
+int main() {
+    string nameUser = "Иван", ageUser = "Петров";
+    setlocale(0, "");
+    system("chcp 1251");
+
+    User user(nameUser, ageUser);
+    
+    user.log("Пользователь создан");
+
+    string serialized = user.serialize();
+    std::cout << "Информация по сериализации:\n" << serialized << endl;
+
+    return 0;
+}
